@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaca</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- LEAFLET -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+<div id="app">
+
+    <!-- SEARCH -->
+    <div class="form">
+        <div class="search-wrapper">
+            <input type="text" class="keyword" placeholder="Cari kota...">
+            <ul class="search-history" id="historyList"></ul>
+        </div>
+        <button class="btn-search">SEARCH</button>
+    </div>
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+    <!-- 🔥 CONTENT KIRI & KANAN -->
+    <div class="content-layout">
+
+        <!-- ================= KIRI : CUACA ================= -->
+        <div id="container">
+
+            <h3 id="location">-</h3>
+
+            <!-- MAIN WEATHER -->
+            <div class="box main-weather">
+                <img id="icon" alt="weather icon">
+                <h1 id="temp">- °C</h1>
+                <p id="condition">-</p>
+                <p id="datetime">-</p>
+            </div>
+
+            <!-- GRID INFO -->
+            <div class="weather-info-grid">
+
+                <div class="info-card">
+                    <p>Humidity</p>
+                    <h2><span id="humidity">-</span>%</h2>
+                </div>
+
+                <div class="info-card">
+                    <p>Wind</p>
+                    <h2><span id="wind">-</span> km/h</h2>
+                </div>
+
+                <div class="info-card">
+                    <p>Direction</p>
+                    <h2 id="windDir">-</h2>
+                </div>
+
+                <div class="info-card">
+                    <p>Feels Like</p>
+                    <h2><span id="feelslike">-</span> °C</h2>
+                </div>
+
+                <div class="info-card">
+                    <p>Pressure</p>
+                    <h2><span id="pressure">-</span> mb</h2>
+                </div>
+
+                <!-- AQI -->
+                <div class="info-card aqi-card">
+                    <p>Air Quality</p>
+                    <h2 id="aqiStatus">-</h2>
+                    <div class="aqi-bar">
+                        <div class="aqi-fill" id="aqiFill"></div>
+                    </div>
+                    <small id="aqiValue">-</small>
+                    <small id="aqiWarning"></small>
+                </div>
+
+            </div>
+
+            <!-- FORECAST -->
+            <div class="forecast-wrapper">
+                <h3 class="forecast-title">Cuaca 3 Hari Ke Depan</h3>
+                <div id="forecast" class="forecast-grid"></div>
+            </div>
+
+        </div>
+
+        <div class="calendar-wrapper">
+        <h3 class="calendar-title">Kalender & Jadwal</h3>
+
+        <!-- KALENDER -->
+        <div id="calendar"></div>
+
+        <!-- 🔥 TEMPAT MENAMPILKAN CATATAN -->
+        <div id="scheduleDisplay" class="schedule-display">
+            <h4>Pilih tanggal untuk melihat catatan</h4>
+        </div>
+    </div>
+</div>
+
+<div class="fog"></div>
+
+<!-- JS -->
+<script src="js/app.js"></script>
+<script src="js/calender.js"></script>
+
+</body>
+</html>
